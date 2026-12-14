@@ -639,8 +639,7 @@ public class FinalInspectionService {
                 }
         }
 
-        private Integer calculateLotBatchSize(
-                        List<FinalInspectionRequest.StyleItem> styles) {
+        private Integer calculateLotBatchSize(List<FinalInspectionRequest.StyleItem> styles) {
 
                 if (styles == null || styles.isEmpty()) {
                         throw new BadRequestException("Style wajib dipilih");
@@ -766,7 +765,6 @@ public class FinalInspectionService {
         }
 
         private void validateBuyerStyleColor(FinalInspectionRequest request) {
-
                 Buyer buyer = validateBuyer(request.getBuyerId());
 
                 if (request.getStyles() == null

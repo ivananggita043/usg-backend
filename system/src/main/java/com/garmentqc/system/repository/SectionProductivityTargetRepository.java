@@ -1,5 +1,6 @@
 package com.garmentqc.system.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,4 +12,6 @@ public interface SectionProductivityTargetRepository extends JpaRepository<Secti
 
     Optional<SectionProductivityTarget> findBySectionAndActiveTrue(Section section);
 
+    List<SectionProductivityTarget> findBySectionInAndActiveTrue(
+            List<Section> sections);
 }

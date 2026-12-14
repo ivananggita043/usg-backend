@@ -94,8 +94,7 @@ public class FinishingReportExcelService {
                                         styleCode,
                                         colorName);
 
-                        InspectionData data = groupedData.computeIfAbsent(
-                                        key, ignored -> new InspectionData());
+                        InspectionData data = groupedData.computeIfAbsent(key, ignored -> new InspectionData());
 
                         data.add(InspectionData.from(inspection));
                 }
@@ -278,9 +277,7 @@ public class FinishingReportExcelService {
                 }
         }
 
-        private boolean canViewInspection(
-                        Inspection inspection, User currentUser) {
-
+        private boolean canViewInspection(Inspection inspection, User currentUser) {
                 if (currentUser == null || currentUser.getRole() == null) {
                         return false;
                 }
@@ -439,7 +436,6 @@ public class FinishingReportExcelService {
 
                 setCell(row, totalColumn, grandTotal, styles.total);
 
-                // Kolom % TOTAL DEFECT di kanan selalu kosong pada baris summary.
                 setCell(row, percentColumn, "", styles.total);
 
                 return rowIndex;
@@ -489,7 +485,6 @@ public class FinishingReportExcelService {
                                 row, totalColumn,
                                 grandPercentage, styles.percentTotal);
 
-                // Kolom persentase tambahan tetap kosong pada baris persentase summary.
                 setCell(row, percentColumn, "", styles.total);
 
                 return rowIndex;

@@ -25,8 +25,7 @@ public class CuttingReportAdminController {
     private final CuttingReportService cuttingReportService;
 
     @GetMapping("/daily")
-    public CuttingReportResponse getDailyReport(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+    public CuttingReportResponse getDailyReport(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return cuttingReportService.getDailyReport(date);
     }
 

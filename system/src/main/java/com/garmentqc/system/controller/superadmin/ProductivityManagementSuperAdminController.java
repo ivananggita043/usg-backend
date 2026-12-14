@@ -146,6 +146,28 @@ public class ProductivityManagementSuperAdminController {
                                 endDate);
         }
 
+        @GetMapping("/all/summary/live")
+        public SectionProductivitySummaryResponse getAllSectionLiveSummary(
+                        Authentication authentication) {
+
+                return productivityService.getAllSectionLiveSummary(
+                                authentication.getName());
+        }
+
+        @GetMapping("/all/summary/period/total")
+        public SectionProductivityPeriodSummaryResponse getAllSectionPeriodSummary(
+                        Authentication authentication,
+
+                        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+
+                        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+
+                return productivityService.getAllSectionPeriodSummary(
+                                authentication.getName(),
+                                startDate,
+                                endDate);
+        }
+
         @GetMapping("/{section}/live/paginated")
         public Page<ProductivitySummaryResponse> getLiveBySectionPaginated(
                         Authentication authentication,

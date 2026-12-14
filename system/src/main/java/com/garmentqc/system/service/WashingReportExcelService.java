@@ -769,7 +769,6 @@ List<InspectionData> columns = new ArrayList<>(grouped.values());
                                 data.transferQuantity = inspection.getTransferQuantity();
                         }
 
-                        // Ambil Buyer, Style, dan Color dari relasi StyleColor
                         StyleColor styleColor = inspection.getStyleColor();
 
                         if (styleColor != null) {

@@ -544,7 +544,6 @@ public class SewingReportExcelService {
                 transferQuantity += inspection.getTransferQuantity();
             }
 
-            // Buyer dan Style sekarang diambil melalui StyleColor
             StyleColor styleColor = inspection.getStyleColor();
 
             if (styleColor != null && styleColor.getStyle() != null) {

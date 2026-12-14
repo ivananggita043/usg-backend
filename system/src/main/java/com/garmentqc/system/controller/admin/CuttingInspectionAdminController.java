@@ -39,9 +39,7 @@ public class CuttingInspectionAdminController {
     @GetMapping("/analytics")
     public ResponseEntity<CuttingAnalyticsResponse> getAnalytics(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
-
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
-
             @AuthenticationPrincipal User currentUser) {
 
         return ResponseEntity.ok(
